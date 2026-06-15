@@ -1,0 +1,837 @@
+/* Upgraded Forest Weather Mood Styling */
+
+:root {
+  --font-family: 'Outfit', sans-serif;
+  
+  /* Mood Theme Colors */
+  --calm-bg-start: #1b3a24;
+  --calm-bg-end: #0a170e;
+  --calm-color: #4ade80;
+  
+  --sunny-bg-start: #453b0f;
+  --sunny-bg-end: #141c0e;
+  --sunny-color: #fbbf24;
+  
+  --rainy-bg-start: #1c2730;
+  --rainy-bg-end: #0d1216;
+  --rainy-color: #60a5fa;
+  
+  --cloudy-bg-start: #334155;
+  --cloudy-bg-end: #0f172a;
+  --cloudy-color: #94a3b8;
+  
+  --night-bg-start: #0f172a;
+  --night-bg-end: #020617;
+  --night-color: #a855f7;
+
+  --windy-bg-start: #1e3a3a;
+  --windy-bg-end: #081518;
+  --windy-color: #2dd4bf;
+
+  --text-white: #ffffff;
+  --text-dim: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--calm-bg-end);
+  color: var(--text-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 1s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  padding: 20px 0;
+}
+
+/* Background Atmosphere Container */
+.forest-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: background 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bg-calm { background: linear-gradient(135deg, var(--calm-bg-start) 0%, var(--calm-bg-end) 100%); }
+.bg-sunny { background: linear-gradient(135deg, var(--sunny-bg-start) 0%, var(--sunny-bg-end) 100%); }
+.bg-rainy { background: linear-gradient(135deg, var(--rainy-bg-start) 0%, var(--rainy-bg-end) 100%); }
+.bg-cloudy { background: linear-gradient(135deg, var(--cloudy-bg-start) 0%, var(--cloudy-bg-end) 100%); }
+.bg-night { background: linear-gradient(135deg, var(--night-bg-start) 0%, var(--night-bg-end) 100%); }
+.bg-windy { background: linear-gradient(135deg, var(--windy-bg-start) 0%, var(--windy-bg-end) 100%); }
+
+/* Main App Wrapper */
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Title Header */
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+  background: linear-gradient(to right, #ffffff, #e2e8f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.3));
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+/* Dashboard Panel (Stats & Mode Toggle) */
+.dashboard-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 12px 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Stats HUD */
+.stats-container {
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.stat-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+  min-width: 120px;
+}
+
+.stat-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  color: var(--text-white);
+}
+
+.stat-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fill-condition {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.fill-energy {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
+}
+
+/* Day Progression Badge */
+.day-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-white);
+  transition: all 0.3s ease;
+}
+
+/* Calm Mode & Audio Switch */
+.controls-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-white);
+}
+
+.toggle-btn.active-calm {
+  background: rgba(244, 63, 94, 0.15);
+  border-color: #fb7185;
+  color: #fb7185;
+}
+
+/* Forest Scene Card */
+.forest-card {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  transition: border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+.forest-card.theme-calm { border-color: rgba(74, 222, 128, 0.15); }
+.forest-card.theme-sunny { border-color: rgba(251, 191, 36, 0.25); }
+.forest-card.theme-rainy { border-color: rgba(96, 165, 250, 0.2); }
+.forest-card.theme-cloudy { border-color: rgba(148, 163, 184, 0.2); }
+.forest-card.theme-night { border-color: rgba(168, 85, 247, 0.25); }
+.forest-card.theme-windy { border-color: rgba(45, 212, 191, 0.25); }
+
+/* Weather Emoji */
+.forest-emoji {
+  position: absolute;
+  top: 25px;
+  font-size: 3.5rem;
+  z-index: 10;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  animation: emojiFloat 4s ease-in-out infinite;
+}
+
+/* Day Progression Color Overlays inside the card */
+.day-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 8;
+  transition: background 1.5s ease, opacity 1.5s ease;
+}
+
+.overlay-pagi {
+  background: linear-gradient(rgba(253, 224, 71, 0.08), rgba(249, 115, 22, 0.02));
+  mix-blend-mode: soft-light;
+}
+.overlay-siang {
+  background: rgba(255, 255, 255, 0);
+}
+.overlay-sore {
+  background: linear-gradient(rgba(249, 115, 22, 0.18), rgba(220, 38, 38, 0.08));
+  mix-blend-mode: color-burn;
+}
+.overlay-malam {
+  background: linear-gradient(rgba(76, 29, 149, 0.25), rgba(8, 47, 73, 0.35));
+  mix-blend-mode: multiply;
+}
+
+/* Layered SVG Forest Landscapes */
+.forest-layers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.forest-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: fill 1.2s ease, opacity 1.2s ease;
+}
+
+.tree-layer-back { animation: swayBack 10s ease-in-out infinite alternate; transform-origin: bottom center; }
+.tree-layer-mid { animation: swayMid 7.5s ease-in-out infinite alternate; transform-origin: bottom center; }
+.tree-layer-front { animation: swayFront 5.5s ease-in-out infinite alternate; transform-origin: bottom center; }
+
+/* Interactive Sprites (deer, apple, mushrooms) */
+.sprite-deer {
+  position: absolute;
+  bottom: 30px;
+  left: 120px;
+  font-size: 2.2rem;
+  z-index: 9;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  animation: spriteWander 8s ease-in-out infinite alternate, animalBounce 0.8s infinite alternate;
+}
+
+.sprite-apple {
+  position: absolute;
+  top: 150px;
+  left: 310px;
+  font-size: 1.2rem;
+  z-index: 9;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  animation: appleFall 1.2s forwards ease-in-out;
+}
+
+.sprite-mushrooms {
+  position: absolute;
+  bottom: 15px;
+  left: 230px;
+  display: flex;
+  gap: 4px;
+  z-index: 9;
+}
+
+.sprite-mushroom {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  animation: mushroomGrow 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.sprite-rainbow {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 90px;
+  border: 4px solid transparent;
+  border-top-color: rgba(251, 113, 133, 0.25);
+  border-radius: 50% 50% 0 0;
+  z-index: 6;
+  opacity: 0.7;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
+  animation: mushroomGrow 1s forwards ease-out;
+}
+
+/* Atmospheric Overlays */
+
+/* 1. Sunny Sunbeams */
+.sunbeam-overlay {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(251, 191, 36, 0.1) 40%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+  z-index: 6;
+  mix-blend-mode: screen;
+  animation: sunGlow 8s ease-in-out infinite alternate;
+}
+
+/* 2. Rainy Particles */
+.rain-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.rain-drop {
+  position: absolute;
+  background: linear-gradient(transparent, rgba(96, 165, 250, 0.4));
+  width: 1.5px;
+  height: 35px;
+  opacity: 0.7;
+  animation: rainFall 0.8s linear infinite;
+}
+
+/* 3. Cloudy Fog Layers */
+.fog-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+  mix-blend-mode: screen;
+}
+
+.fog-layer {
+  position: absolute;
+  width: 200%;
+  height: 70px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02), transparent);
+  filter: blur(8px);
+}
+
+.fog1 { bottom: 15px; animation: driftFog 28s linear infinite; }
+.fog2 { bottom: 50px; animation: driftFogReverse 34s linear infinite; }
+
+/* 4. Night Fireflies */
+.firefly-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fef08a;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fef08a, 0 0 16px #facc15;
+  animation: flyFirefly 6s ease-in-out infinite;
+}
+
+/* 5. Windy Swirls */
+.wind-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 7;
+  overflow: hidden;
+}
+
+.wind-streak {
+  position: absolute;
+  background: linear-gradient(to right, transparent, rgba(45, 212, 191, 0.12), transparent);
+  height: 2px;
+  border-radius: 50%;
+  animation: windBlow 2s linear infinite;
+}
+
+/* Calm Mode Overrides */
+.calm-mode .tree-layer-back { animation-duration: 25s; }
+.calm-mode .tree-layer-mid { animation-duration: 18s; }
+.calm-mode .tree-layer-front { animation-duration: 14s; }
+.calm-mode .rain-drop { opacity: 0.35; animation-duration: 1.4s; }
+.calm-mode .firefly { animation-duration: 12s; }
+.calm-mode .wind-streak { animation-duration: 4.5s; opacity: 0.4; }
+.calm-mode .fog-layer { animation-duration: 50s; opacity: 0.5; }
+.calm-mode .sunbeam-overlay { animation: none; opacity: 0.6; }
+
+/* Status Text Overlay Box */
+.forest-description-container {
+  width: 90%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  text-align: center;
+  z-index: 15;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.forest-status {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.status-calm { color: var(--calm-color); }
+.status-sunny { color: var(--sunny-color); }
+.status-rainy { color: var(--rainy-color); }
+.status-cloudy { color: var(--cloudy-color); }
+.status-night { color: #d8b4fe; }
+.status-windy { color: var(--windy-color); }
+
+.forest-text {
+  font-size: 0.98rem;
+  color: #f8fafc;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+/* Control Panel: Buttons & Exploration */
+.control-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mood-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mood-btn {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-dim);
+  border-radius: 50px;
+  padding: 10px 18px;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mood-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+  transform: translateY(-2px);
+}
+
+.mood-btn.active-sunny { background: rgba(251, 191, 36, 0.15); border-color: var(--sunny-color); color: var(--sunny-color); }
+.mood-btn.active-rainy { background: rgba(96, 165, 250, 0.15); border-color: var(--rainy-color); color: var(--rainy-color); }
+.mood-btn.active-cloudy { background: rgba(148, 163, 184, 0.15); border-color: var(--cloudy-color); color: var(--cloudy-color); }
+.mood-btn.active-night { background: rgba(168, 85, 247, 0.15); border-color: var(--night-color); color: var(--night-color); }
+.mood-btn.active-windy { background: rgba(45, 212, 191, 0.15); border-color: var(--windy-color); color: var(--windy-color); }
+
+/* Explore Panel */
+.explore-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.explore-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: var(--text-white);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-grow: 2;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.explore-btn:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+.explore-btn:active {
+  transform: translateY(1px);
+}
+
+/* Reset / Calm Forest Button */
+.calm-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.calm-btn:hover {
+  border-color: rgba(74, 222, 128, 0.3);
+  color: var(--calm-color);
+  background: rgba(74, 222, 128, 0.04);
+}
+
+/* Discoveries Log Shelf */
+.discoveries-shelf {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 12px 18px;
+  width: 100%;
+}
+
+.discoveries-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.discoveries-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.discovery-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255,255,255,0.4);
+}
+
+.discovery-chip.discovered {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: var(--text-white);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.05);
+}
+
+/* Event Log Display */
+.event-log-container {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.event-log-header {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.event-log-item {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid rgba(255, 255, 255, 0.15);
+  animation: logSlide 0.3s ease-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-log-time {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.event-log-item.log-sunny { border-left-color: var(--sunny-color); background: rgba(251, 191, 36, 0.02); }
+.event-log-item.log-rainy { border-left-color: var(--rainy-color); background: rgba(96, 165, 250, 0.02); }
+.event-log-item.log-cloudy { border-left-color: var(--cloudy-color); background: rgba(148, 163, 184, 0.02); }
+.event-log-item.log-night { border-left-color: var(--night-color); background: rgba(168, 85, 247, 0.02); }
+.event-log-item.log-windy { border-left-color: var(--windy-color); background: rgba(45, 212, 191, 0.02); }
+.event-log-item.log-event { border-left-color: #10b981; background: rgba(16, 185, 129, 0.02); }
+
+/* Animations */
+
+@keyframes logSlide {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes emojiFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes swayBack {
+  0% { transform: rotate(-0.3deg); }
+  100% { transform: rotate(0.3deg); }
+}
+@keyframes swayMid {
+  0% { transform: rotate(-0.6deg) scaleX(1.01); }
+  100% { transform: rotate(0.6deg) scaleX(0.99); }
+}
+@keyframes swayFront {
+  0% { transform: rotate(-1.1deg); }
+  100% { transform: rotate(1.1deg); }
+}
+
+/* Fast sway during Windy weather */
+.theme-windy .tree-layer-back { animation-duration: 3s; animation-name: swayBackFast; }
+.theme-windy .tree-layer-mid { animation-duration: 2.2s; animation-name: swayMidFast; }
+.theme-windy .tree-layer-front { animation-duration: 1.5s; animation-name: swayFrontFast; }
+
+@keyframes swayBackFast {
+  0% { transform: rotate(-1deg); }
+  100% { transform: rotate(1deg); }
+}
+@keyframes swayMidFast {
+  0% { transform: rotate(-2deg); }
+  100% { transform: rotate(2deg); }
+}
+@keyframes swayFrontFast {
+  0% { transform: rotate(-3.5deg); }
+  100% { transform: rotate(3.5deg); }
+}
+
+@keyframes sunGlow {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-40px) translateX(0); }
+  100% { transform: translateY(380px) translateX(-20px); }
+}
+
+@keyframes driftFog {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+@keyframes driftFogReverse {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes flyFirefly {
+  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0.1; }
+  30% { opacity: 1; }
+  50% { transform: translateY(-25px) translateX(12px) scale(1.1); opacity: 0.8; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(-50px) translateX(-4px) scale(0.8); opacity: 0; }
+}
+
+@keyframes windBlow {
+  0% { transform: translateX(-400px) translateY(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateX(400px) translateY(10px); opacity: 0; }
+}
+
+@keyframes animalBounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
+}
+
+@keyframes spriteWander {
+  0% { left: 80px; }
+  100% { left: 220px; }
+}
+
+@keyframes appleFall {
+  0% { transform: translateY(-150px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  60% { transform: translateY(180px) rotate(35deg); }
+  65% { transform: translateY(175px) rotate(40deg); }
+  70% { transform: translateY(180px) rotate(45deg); }
+  100% { transform: translateY(180px) rotate(45deg); opacity: 1; }
+}
+
+@keyframes mushroomGrow {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .app-title { font-size: 1.8rem; }
+  .forest-card { height: 300px; }
+  .forest-emoji { font-size: 2.8rem; }
+  .mood-btn { padding: 8px 14px; font-size: 0.8rem; }
+  .stats-container { flex-direction: column; gap: 8px; }
+  .dashboard-panel { padding: 10px 14px; }
+}
